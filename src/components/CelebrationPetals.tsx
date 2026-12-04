@@ -1,5 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
+import {
+  CELEBRATION_DURATION_MS,
+  createParticles,
+} from '../utils/celebrationPetalsLogic';
 
 export type PetalCelebrationVariant = 'opening' | 'submission';
 
@@ -7,116 +11,6 @@ interface CelebrationPetalsProps {
   active: boolean;
   variant?: PetalCelebrationVariant;
   onComplete: () => void;
-}
-
-interface PetalSpec {
-  id: number;
-  leftPercent: number;
-  topPercent: number;
-  driftPx: number;
-  fallDistancePx: number;
-  size: number;
-  delay: number;
-  duration: number;
-  rotateStart: number;
-  rotateEnd: number;
-  flutterScaleX: number;
-  color: string;
-  shape: 'rose-petal' | 'blossom' | 'heart' | 'fleck';
-}
-
-// Rich crimson & romantic red theme with blush pink, ivory, white, muted gold, and floral pastels
-const RED_ROSE_COLORS = ['#B81D33', '#9E1B32', '#7A1228', '#C82337', '#A4162A'];
-const FLORAL_ACCENT_COLORS = ['#F4C2CC', '#FBF8F2', '#FFFFFF', '#C4A462', '#F3B6C2', '#E8A2B0'];
-const BLOSSOM_COLORS = ['#C82337', '#F4C2CC', '#FBF8F2', '#FFFFFF', '#C4A462', '#F6D2BC'];
-
-function createParticles(
-  isMobile: boolean,
-  viewportHeight: number,
-  viewportWidth: number
-): PetalSpec[] {
-  const count = isMobile ? 28 : 50;
-  const items: PetalSpec[] = [];
-  const safeHeight = Math.max(600, viewportHeight);
-  const safeWidth = Math.max(320, viewportWidth);
-
-  for (let i = 0; i < count; i += 1) {
-    const seed = (i * 41 + 19) % 100;
-    const isSideDrift = i % 8 === 2 || i % 8 === 6;
-    const isLeftSide = i % 2 === 0;
-
-    const leftPercent = isSideDrift
-      ? isLeftSide
-        ? -2
-        : 101
-      : 2 + ((i * 7.1 + (seed % 11)) % 96);
-
-    const topPercent = isSideDrift ? 4 + (seed % 26) : -6 - (seed % 8);
-
-    const driftPx = isSideDrift
-      ? isLeftSide
-        ? Math.round(safeWidth * (0.2 + (seed % 26) / 100))
-        : -Math.round(safeWidth * (0.18 + (seed % 24) / 100))
-      : ((seed % 11) - 5) * (isMobile ? 16 : 28);
-
-    const fallDistancePx = Math.round(safeHeight * (1.16 - topPercent / 100));
-
-    // Majority delicate red rose petals, mixed with blossom floral confetti, floating hearts, and tiny flecks
-    let shape: PetalSpec['shape'] = 'rose-petal';
-    if (i % 7 === 0) {
-      shape = 'heart';
-    } else if (i % 5 === 0) {
-      shape = 'blossom';
-    } else if (i % 9 === 4) {
-      shape = 'fleck';
-    }
-
-    let color: string;
-    if (shape === 'heart') {
-      color = RED_ROSE_COLORS[i % RED_ROSE_COLORS.length];
-    } else if (shape === 'blossom') {
-      color = BLOSSOM_COLORS[(i + seed) % BLOSSOM_COLORS.length];
-    } else if (shape === 'rose-petal' && i % 5 !== 3) {
-      // Strong red overall rain (~80% of rose petals are rich crimson/burgundy red)
-      color = RED_ROSE_COLORS[(i + seed) % RED_ROSE_COLORS.length];
-    } else {
-      color = FLORAL_ACCENT_COLORS[(i + seed) % FLORAL_ACCENT_COLORS.length];
-    }
-
-    const size =
-      shape === 'fleck'
-        ? 6 + (seed % 3)
-        : shape === 'heart'
-          ? 12 + (seed % 6)
-          : shape === 'blossom'
-            ? 11 + (seed % 5)
-            : 12 + (seed % 8);
-
-    // Total celebration spans 7–9 seconds with staggered gentle release and smooth fade-out
-    const delay = (i % 12) * 0.16 + (seed % 5) * 0.05; // ~0.0s to ~1.96s
-    const duration = 5.2 + (seed % 16) * 0.11; // ~5.2s to ~6.85s
-
-    items.push({
-      id: i,
-      leftPercent,
-      topPercent,
-      driftPx,
-      fallDistancePx,
-      size,
-      delay,
-      duration,
-      rotateStart: shape === 'heart' ? -16 + (seed % 32) : (seed * 3.6) % 360,
-      rotateEnd:
-        shape === 'heart'
-          ? -14 + ((seed + 20) % 28)
-          : ((seed * 3.6) % 360) + (i % 2 === 0 ? 280 : -280),
-      flutterScaleX: shape === 'heart' ? 0.9 : 0.64 + (seed % 4) * 0.1,
-      color,
-      shape,
-    });
-  }
-
-  return items;
 }
 
 export function CelebrationPetals({
@@ -159,10 +53,10 @@ export function CelebrationPetals({
       onCompleteRef.current();
       return;
     }
-    // Complete & clean up particles smoothly after 8.85 seconds (7–9s window)
+    // Complete & clean up particles smoothly after extended celebration duration
     const timer = window.setTimeout(() => {
       onCompleteRef.current();
-    }, 8850);
+    }, CELEBRATION_DURATION_MS);
     return () => window.clearTimeout(timer);
   }, [active, prefersReducedMotion]);
 
@@ -201,7 +95,15 @@ export function CelebrationPetals({
             top: `${p.topPercent}%`,
             left: `${p.leftPercent}%`,
             width: p.size,
-            height: p.shape === 'rose-petal' ? p.size * 1.28 : p.size,
+            height:
+              p.shape === 'rose-petal' ||
+              p.shape === 'rose-petal-wide' ||
+              p.shape === 'rose-petal-teardrop' ||
+              p.shape === 'rose-petal-curled'
+                ? p.size * 1.28
+                : p.size,
+            willChange: 'transform, opacity',
+            pointerEvents: 'none',
           }}
         >
           {p.shape === 'heart' ? (
@@ -211,6 +113,14 @@ export function CelebrationPetals({
             >
               ❤️
             </span>
+          ) : p.shape === 'heart-petal' ? (
+            <svg viewBox="0 0 24 24" fill="none" className="w-full h-full">
+              <path
+                d="M12 21.3 C12 21.3 3.4 15.2 2.5 9.2 C1.9 5.2 5 2.6 8.2 2.8 C10.1 2.9 11.4 4 12 5.3 C12.6 4 13.9 2.9 15.8 2.8 C19 2.6 22.1 5.2 21.5 9.2 C20.6 15.2 12 21.3 12 21.3 Z"
+                fill={p.color}
+                fillOpacity="0.93"
+              />
+            </svg>
           ) : p.shape === 'rose-petal' ? (
             <svg
               viewBox="0 0 24 30"
@@ -219,6 +129,30 @@ export function CelebrationPetals({
             >
               <path
                 d="M12 2 C18.5 6.5, 22 15.5, 14.5 26 C12.5 28.5, 9 28, 7 25.2 C2.5 18.5, 5 8, 12 2 Z"
+                fill={p.color}
+                fillOpacity="0.92"
+              />
+            </svg>
+          ) : p.shape === 'rose-petal-wide' ? (
+            <svg viewBox="0 0 26 30" fill="none" className="w-full h-full">
+              <path
+                d="M13 2.5 C21 4.5, 24.5 13, 20.5 22 C17.5 28, 8.5 28.5, 5 22.5 C1.5 16.5, 5.5 4.5, 13 2.5 Z"
+                fill={p.color}
+                fillOpacity="0.92"
+              />
+            </svg>
+          ) : p.shape === 'rose-petal-teardrop' ? (
+            <svg viewBox="0 0 24 30" fill="none" className="w-full h-full">
+              <path
+                d="M12.5 1.8 C15 8, 21.5 14, 18.5 22.5 C16.5 27.5, 8.5 28.2, 5.5 23 C2 16.5, 8.5 8.5, 12.5 1.8 Z"
+                fill={p.color}
+                fillOpacity="0.91"
+              />
+            </svg>
+          ) : p.shape === 'rose-petal-curled' ? (
+            <svg viewBox="0 0 24 30" fill="none" className="w-full h-full">
+              <path
+                d="M15 2 C21.5 7, 20 17, 13.5 25 C10 29, 4.5 26.5, 4 20.5 C3.5 13.5, 8.5 6.5, 15 2 Z"
                 fill={p.color}
                 fillOpacity="0.92"
               />

@@ -7,6 +7,8 @@ import {
   Search,
   Lock,
   KeyRound,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 import { auth, checkIsAuthorizedAdmin, fetchAllAttendanceForAdmin } from '../firebase';
 import {
@@ -46,6 +48,7 @@ export function AdminDashboardModal({ isOpen, onClose }: AdminDashboardModalProp
   const [checkingMode, setCheckingMode] = useState(false);
 
   const [passwordInput, setPasswordInput] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [isSubmittingAuth, setIsSubmittingAuth] = useState(false);
 
@@ -360,13 +363,13 @@ export function AdminDashboardModal({ isOpen, onClose }: AdminDashboardModalProp
                     </div>
                   )}
 
-                  <div>
+                  <div className="relative">
                     <label htmlFor="admin-password-input" className="sr-only">
                       Administrator password
                     </label>
                     <input
                       id="admin-password-input"
-                      type="password"
+                      type={showPassword ? 'text' : 'password'}
                       autoFocus
                       required
                       value={passwordInput}
@@ -379,8 +382,20 @@ export function AdminDashboardModal({ isOpen, onClose }: AdminDashboardModalProp
                           ? 'Choose administrator password'
                           : 'Enter password'
                       }
-                      className="w-full px-5 py-3 rounded-full bg-[#F6F2EA] text-sm text-[#1D2B26] placeholder:text-[#7A766E] text-center focus:outline-none focus:ring-2 focus:ring-[#0D3B2E]/30"
+                      className="w-full px-5 py-3 pr-12 rounded-full bg-[#F6F2EA] text-sm text-[#1D2B26] placeholder:text-[#7A766E] text-center focus:outline-none focus:ring-2 focus:ring-[#0D3B2E]/30"
                     />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#5C6662] hover:text-[#0D3B2E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D3B2E]/30 rounded-full p-1 cursor-pointer"
+                    >
+                      {showPassword ? (
+                        <EyeOff className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" />
+                      ) : (
+                        <Eye className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" />
+                      )}
+                    </button>
                   </div>
 
                   <motion.button
