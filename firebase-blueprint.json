@@ -61,12 +61,45 @@
         }
       },
       "required": ["uid", "email", "role"]
+    },
+    "WeddingAttendanceRegistry": {
+      "title": "WeddingAttendanceRegistry",
+      "description": "Registry of submitted attendance response IDs for serverless synchronization.",
+      "type": "object",
+      "properties": {
+        "registryId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "responseIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 28,
+            "maxLength": 64,
+            "pattern": "^att_[a-f0-9]+$"
+          },
+          "description": "List of cryptographic response IDs submitted by guests."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the registry was last updated."
+        }
+      },
+      "required": ["registryId", "responseIds", "updatedAt"]
     }
   },
   "firestore": {
     "/wedding_attendance/{responseId}": {
       "schema": { "$ref": "#/entities/WeddingAttendance" },
       "description": "Stores individual wedding attendance confirmations keyed by a unique cryptographic responseId."
+    },
+    "/wedding_attendance_registry/{registryId}": {
+      "schema": { "$ref": "#/entities/WeddingAttendanceRegistry" },
+      "description": "Stores attendance response ID registry for synchronization."
     },
     "/admins/{uid}": {
       "schema": { "$ref": "#/entities/AdminUser" },
