@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "WeddingAttendance": {
+      "title": "WeddingAttendance",
+      "description": "An attendance confirmation submitted by a guest or family for Faslu & Sanha's wedding.",
+      "type": "object",
+      "properties": {
+        "responseId": {
+          "type": "string",
+          "description": "Unique cryptographic response ID matching the Firestore document ID.",
+          "minLength": 28,
+          "maxLength": 64,
+          "pattern": "^att_[a-f0-9]+$"
+        },
+        "guestName": {
+          "type": "string",
+          "description": "Optional guest or family name (empty string if omitted).",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "familyMemberCount": {
+          "type": "integer",
+          "description": "Number of family members attending including the respondent (1 to 10)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the response was first submitted."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the response was last updated."
+        }
+      },
+      "required": [
+        "responseId",
+        "guestName",
+        "familyMemberCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized read-only administrator record for the wedding attendance dashboard.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        }
+      },
+      "required": ["uid", "email", "role"]
+    }
+  },
+  "firestore": {
+    "/wedding_attendance/{responseId}": {
+      "schema": { "$ref": "#/entities/WeddingAttendance" },
+      "description": "Stores individual wedding attendance confirmations keyed by a unique cryptographic responseId."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Stores authorized read-only dashboard administrator UIDs."
+    }
+  }
+}

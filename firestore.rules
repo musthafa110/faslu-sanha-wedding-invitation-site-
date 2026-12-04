@@ -1,0 +1,116 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidResponseTokenId(id) {
+      return id is string && id.size() >= 28 && id.size() <= 64 && id.matches('^att_[a-f0-9]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedBootstrappedAdmin() {
+      return isSignedIn()
+        && request.auth.token.email == 'kpabacker120@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedBootstrappedAdmin() || (
+        isSignedIn()
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // --- Validation Blueprint ---
+    function isValidAttendance(data, responseId) {
+      return data.keys().hasAll([
+          'responseId',
+          'guestName',
+          'familyMemberCount',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'responseId',
+          'guestName',
+          'familyMemberCount',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.responseId is string
+        && data.responseId == responseId
+        && isValidResponseTokenId(data.responseId)
+        && data.guestName is string
+        && data.guestName.size() <= 100
+        && data.familyMemberCount is int
+        && data.familyMemberCount >= 1
+        && data.familyMemberCount <= 10
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collections ---
+
+    // Authorized read-only admin directory (non-writable from client)
+    match /admins/{uid} {
+      allow get: if isSignedIn() && isValidId(uid) && request.auth.uid == uid;
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+
+    // Wedding Attendance collection
+    match /wedding_attendance/{responseId} {
+      // Returning visitor can fetch ONLY their own unguessable att_ token document;
+      // Admins have strictly read-only get and list access.
+      allow get: if isAdmin() || isValidResponseTokenId(responseId);
+      allow list: if isAdmin();
+
+      // Visitors can create their own attendance record once per unique token ID.
+      // Admins are strictly read-only and cannot add records.
+      allow create: if !isAdmin()
+        && isValidResponseTokenId(responseId)
+        && isValidAttendance(incoming(), responseId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      // Visitors can update ONLY their own existing attendance fields (no duplicate, immutable responseId & createdAt).
+      // Admins are strictly read-only and cannot modify records.
+      allow update: if !isAdmin()
+        && isValidResponseTokenId(responseId)
+        && isValidAttendance(incoming(), responseId)
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'guestName',
+          'familyMemberCount',
+          'updatedAt'
+        ])
+        && incoming().responseId == existing().responseId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+
+      // Nobody (neither visitors nor admins) can delete attendance records.
+      allow delete: if false;
+    }
+  }
+}
