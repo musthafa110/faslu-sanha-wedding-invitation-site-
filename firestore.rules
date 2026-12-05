@@ -71,17 +71,6 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
-    function isValidRegistryData(data, registryId) {
-      return data.keys().hasAll(['registryId', 'responseIds', 'updatedAt'])
-        && data.keys().hasOnly(['registryId', 'responseIds', 'updatedAt'])
-        && data.registryId is string
-        && data.registryId == registryId
-        && isValidId(data.registryId)
-        && data.responseIds is list
-        && data.responseIds.size() <= 2000
-        && data.updatedAt is timestamp;
-    }
-
     // --- Collections ---
 
     // Authorized read-only admin directory (non-writable from client)
@@ -89,20 +78,6 @@ service cloud.firestore {
       allow get: if isSignedIn() && isValidId(uid) && request.auth.uid == uid;
       allow list: if false;
       allow create, update, delete: if false;
-    }
-
-    // Attendance registry for serverless attendance synchronization
-    match /wedding_attendance_registry/{registryId} {
-      allow get: if isValidId(registryId);
-      allow list, delete: if false;
-      allow create: if isValidId(registryId)
-        && isValidRegistryData(incoming(), registryId)
-        && incoming().updatedAt == request.time;
-      allow update: if isValidId(registryId)
-        && isValidRegistryData(incoming(), registryId)
-        && incoming().diff(existing()).affectedKeys().hasOnly(['responseIds', 'updatedAt'])
-        && incoming().registryId == existing().registryId
-        && incoming().updatedAt == request.time;
     }
 
     // Wedding Attendance collection

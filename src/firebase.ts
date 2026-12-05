@@ -26,12 +26,6 @@ export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
 export const WEDDING_ATTENDANCE_COLLECTION = 'wedding_attendance';
-export const WEDDING_REGISTRY_COLLECTION = 'wedding_attendance_registry';
-export const WEDDING_REGISTRY_DOC_ID = 'reg_master_attendance_index';
-export const PRESERVED_INITIAL_RESPONSE_IDS: string[] = [
-  'att_c72c20edf7b7759e78d79f5253623dbe',
-  'att_1cf02322a03ec647107103be02c4c95c',
-];
 export const BOOTSTRAPPED_ADMIN_EMAIL = 'kpabacker120@gmail.com';
 
 export enum OperationType {
@@ -161,7 +155,6 @@ export async function saveGuestAttendance(
     throw new Error('Invalid attendance reference token.');
   }
   const docRef = doc(db, WEDDING_ATTENDANCE_COLLECTION, responseId);
-  const regRef = doc(db, WEDDING_REGISTRY_COLLECTION, WEDDING_REGISTRY_DOC_ID);
   const path = `${WEDDING_ATTENDANCE_COLLECTION}/${responseId}`;
 
   let operationType: OperationType = OperationType.CREATE;
@@ -193,33 +186,6 @@ export async function saveGuestAttendance(
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp(),
         });
-      }
-
-      // Synchronize registry document in Firestore atomically within the same transaction
-      try {
-        const regSnap = await transaction.get(regRef);
-        if (regSnap.exists()) {
-          const regData = regSnap.data() as Record<string, unknown>;
-          const existingIds: string[] = Array.isArray(regData.responseIds)
-            ? (regData.responseIds as unknown[]).filter((x): x is string => typeof x === 'string')
-            : [];
-          if (!existingIds.includes(responseId)) {
-            transaction.update(regRef, {
-              responseIds: [...existingIds, responseId],
-              updatedAt: serverTimestamp(),
-            });
-          }
-        } else {
-          const combinedIds = Array.from(new Set([...PRESERVED_INITIAL_RESPONSE_IDS, responseId]));
-          transaction.set(regRef, {
-            registryId: WEDDING_REGISTRY_DOC_ID,
-            responseIds: combinedIds,
-            updatedAt: serverTimestamp(),
-          });
-        }
-      } catch (regErr) {
-        // Non-blocking fallback for registry if rules or doc fail
-        console.warn('Registry update warning in transaction:', regErr);
       }
     });
 
@@ -284,31 +250,3 @@ export async function checkIsAuthorizedAdmin(
     return false;
   }
 }
-
-export async function fetchRegisteredAttendanceRecords(): Promise<AttendanceRecord[]> {
-  try {
-    const regDocRef = doc(db, WEDDING_REGISTRY_COLLECTION, WEDDING_REGISTRY_DOC_ID);
-    let regSnap;
-    try {
-      regSnap = await getDocFromServer(regDocRef);
-    } catch {
-      regSnap = await getDoc(regDocRef);
-    }
-    const ids = new Set<string>(PRESERVED_INITIAL_RESPONSE_IDS);
-    if (regSnap.exists()) {
-      const data = regSnap.data() as Record<string, unknown>;
-      if (Array.isArray(data.responseIds)) {
-        for (const item of data.responseIds) {
-          if (isValidResponseId(item)) ids.add(item);
-        }
-      }
-    }
-    const recordPromises = Array.from(ids).map((id) => fetchAttendanceById(id));
-    const settled = await Promise.all(recordPromises);
-    return settled.filter((r): r is AttendanceRecord => r !== null);
-  } catch (err) {
-    console.error('Error fetching registered attendance records:', err);
-    return [];
-  }
-}
-

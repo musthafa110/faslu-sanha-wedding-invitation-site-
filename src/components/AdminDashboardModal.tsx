@@ -10,12 +10,7 @@ import {
   Eye,
   EyeOff,
 } from 'lucide-react';
-import {
-  auth,
-  checkIsAuthorizedAdmin,
-  fetchAllAttendanceForAdmin,
-  fetchRegisteredAttendanceRecords,
-} from '../firebase';
+import { auth, checkIsAuthorizedAdmin, fetchAllAttendanceForAdmin } from '../firebase';
 import {
   computeAttendanceStats,
   filterAndSortAttendance,
@@ -77,7 +72,7 @@ export function AdminDashboardModal({ isOpen, onClose }: AdminDashboardModalProp
     };
   }, [isOpen, onClose]);
 
-  // Check whether server admin passcode is set via env, claimed hash, or default
+  // Check whether server admin passcode is set via env, claimed hash, or unclaimed first-run
   useEffect(() => {
     if (!isOpen || adminToken) return;
     let active = true;
@@ -88,10 +83,14 @@ export function AdminDashboardModal({ isOpen, onClose }: AdminDashboardModalProp
       .then((res) => parseJsonResponseSafely<{ mode?: AdminAuthMode }>(res))
       .then((data) => {
         if (!active) return;
-        setAuthMode(data?.mode || 'env');
+        if (data?.mode) {
+          setAuthMode(data.mode);
+        } else {
+          setAuthError('Administrator overview requires the application server.');
+        }
       })
       .catch(() => {
-        if (active) setAuthMode('env');
+        if (active) setAuthError('Unable to reach authentication service.');
       })
       .finally(() => {
         if (active) setCheckingMode(false);
@@ -108,43 +107,26 @@ export function AdminDashboardModal({ isOpen, onClose }: AdminDashboardModalProp
     setLoadingData(true);
     setDataError(null);
     try {
-      let serverRecords: AttendanceRecord[] = [];
-      let serverCallSucceeded = false;
-
-      try {
-        const res = await fetch('/api/admin/attendance', {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-        if (res.status === 401) {
-          setAdminToken(null);
-          setRecords([]);
-          setAuthError('Session expired. Please enter the password again.');
-          return;
-        }
-        const data = await parseJsonResponseSafely<{
-          ok?: boolean;
-          records?: AttendanceRecord[];
-          error?: string;
-        }>(res);
-        if (res.ok && data?.ok && Array.isArray(data.records)) {
-          serverRecords = data.records;
-          serverCallSucceeded = true;
-        }
-      } catch {
-        // Fallback to direct registered Firestore records below
+      const res = await fetch('/api/admin/attendance', {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (res.status === 401) {
+        setAdminToken(null);
+        setRecords([]);
+        setAuthError('Session expired. Please enter the password again.');
+        return;
+      }
+      const data = await parseJsonResponseSafely<{
+        ok?: boolean;
+        records?: AttendanceRecord[];
+        error?: string;
+      }>(res);
+      if (!res.ok || !data?.ok || !Array.isArray(data.records)) {
+        setDataError(data?.error || 'Unable to load attendance responses.');
+        return;
       }
 
-      let mergedRecords = serverRecords;
-
-      // Always reconcile with direct live registered records from Firestore
-      try {
-        const directFirestoreRecords = await fetchRegisteredAttendanceRecords();
-        if (directFirestoreRecords.length > 0) {
-          mergedRecords = mergeAttendanceRecords(directFirestoreRecords, mergedRecords);
-        }
-      } catch {
-        // Non-blocking fallback
-      }
+      let mergedRecords = data.records;
 
       // If an authorized Firebase admin session is also active, merge live Firestore list directly
       const currentUser = auth.currentUser;
@@ -157,16 +139,11 @@ export function AdminDashboardModal({ isOpen, onClose }: AdminDashboardModalProp
           );
           if (isAllowed) {
             const firestoreRecords = await fetchAllAttendanceForAdmin();
-            mergedRecords = mergeAttendanceRecords(firestoreRecords, mergedRecords);
+            mergedRecords = mergeAttendanceRecords(firestoreRecords, data.records);
           }
         } catch {
           // Non-blocking fallback to server-reconciled Firestore records
         }
-      }
-
-      if (!serverCallSucceeded && mergedRecords.length === 0) {
-        setDataError('Unable to load attendance responses. Please check your connection.');
-        return;
       }
 
       setRecords(mergedRecords);
