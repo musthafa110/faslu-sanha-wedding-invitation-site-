@@ -113,8 +113,8 @@ export const ScrollingBackgroundVideo = memo(function ScrollingBackgroundVideo()
         </video>
       )}
 
-      {/* Subtle warm ivory readability veil preserving sunset & floral atmosphere */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#FBF8F2]/30 via-[#FBF8F2]/34 to-[#FBF8F2]/42" />
+      {/* Light warm ivory readability veil preserving natural background colours & details */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#FBF8F2]/8 via-[#FBF8F2]/10 to-[#FBF8F2]/18" />
     </div>
   );
 });

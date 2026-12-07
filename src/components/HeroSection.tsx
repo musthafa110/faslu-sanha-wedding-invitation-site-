@@ -20,7 +20,7 @@ export function HeroSection() {
           <p
             lang="ar"
             dir="rtl"
-            className="font-arabic text-[1.7rem] sm:text-[2.15rem] text-[#0D3B2E] leading-relaxed"
+            className="font-arabic text-[1.7rem] sm:text-[2.15rem] text-[#072016] leading-relaxed"
           >
             بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
           </p>
@@ -29,14 +29,14 @@ export function HeroSection() {
             <p
               lang="ar"
               dir="rtl"
-              className="font-arabic text-lg sm:text-[1.4rem] text-[#2D4A3E]/95 leading-relaxed"
+              className="font-arabic text-lg sm:text-[1.4rem] text-[#0B2A1E] leading-relaxed"
             >
               وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا
             </p>
-            <p className="max-w-md mx-auto font-serif italic text-sm sm:text-base text-[#3A4742] leading-relaxed text-balance">
+            <p className="max-w-md mx-auto font-serif italic text-sm sm:text-base text-[#0E2B20] leading-relaxed text-balance">
               &ldquo;And among His signs is that He created for you spouses from among yourselves.&rdquo;
             </p>
-            <p className="text-[11px] sm:text-xs tracking-[0.22em] uppercase text-[#7A6332]">
+            <p className="text-[11px] sm:text-xs tracking-[0.22em] uppercase text-[#574118]">
               Surah Ar-Rum (30:21)
             </p>
           </div>
@@ -48,7 +48,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="text-xs sm:text-[13px] tracking-[0.34em] uppercase font-medium text-[#0D3B2E]"
+            className="text-xs sm:text-[13px] tracking-[0.34em] uppercase font-medium text-[#072016]"
           >
             WEDDING INVITATION
           </motion.h1>
@@ -57,7 +57,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-md mx-auto text-sm sm:text-base text-[#3A4742] leading-relaxed text-balance"
+            className="max-w-md mx-auto text-sm sm:text-base text-[#0E2B20] leading-relaxed text-balance"
           >
             With the blessings of Allah and our families, we invite you to celebrate our special day.
           </motion.p>

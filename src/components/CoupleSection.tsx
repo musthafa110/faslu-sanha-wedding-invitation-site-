@@ -18,7 +18,7 @@ export function CoupleSection() {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col items-center text-center px-4 py-2"
           >
-            <p className="text-[11px] tracking-[0.34em] uppercase text-[#A98743] font-medium">
+            <p className="text-[11px] tracking-[0.34em] uppercase text-[#684C19] font-medium">
               GROOM
             </p>
             <h2 className="mt-3 flex justify-center">
@@ -38,10 +38,10 @@ export function CoupleSection() {
                 />
               </picture>
             </h2>
-            <p className="mt-5 text-sm sm:text-base text-[#1D2B26] font-medium leading-relaxed">
+            <p className="mt-5 text-sm sm:text-base text-[#092318] font-medium leading-relaxed">
               Son of Mr. Unneen Kutty &amp; Mrs. Rukkiya
             </p>
-            <address className="mt-2.5 not-italic text-sm text-[#4A5752] leading-relaxed">
+            <address className="mt-2.5 not-italic text-sm text-[#0D2A1F] leading-relaxed">
               Paleth (H), Rangattoor,
               <br />
               Malappuram District, Kerala.
@@ -50,7 +50,7 @@ export function CoupleSection() {
 
           {/* Ornamental Center Ampersand */}
           <div className="flex flex-col items-center justify-center gap-2.5" aria-hidden="true">
-            <span className="font-serif italic text-3xl text-[#A98743]">&amp;</span>
+            <span className="font-serif italic text-3xl text-[#684C19]">&amp;</span>
             <SubtleRosetteAccent />
           </div>
 
@@ -62,7 +62,7 @@ export function CoupleSection() {
             transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col items-center text-center px-4 py-2"
           >
-            <p className="text-[11px] tracking-[0.34em] uppercase text-[#A98743] font-medium">
+            <p className="text-[11px] tracking-[0.34em] uppercase text-[#684C19] font-medium">
               BRIDE
             </p>
             <h2 className="mt-3 flex justify-center">
@@ -82,10 +82,10 @@ export function CoupleSection() {
                 />
               </picture>
             </h2>
-            <p className="mt-5 text-sm sm:text-base text-[#1D2B26] font-medium leading-relaxed">
+            <p className="mt-5 text-sm sm:text-base text-[#092318] font-medium leading-relaxed">
               Daughter of Mr. Shahul Hameed &amp; Mrs. Sareena
             </p>
-            <address className="mt-2.5 not-italic text-sm text-[#4A5752] leading-relaxed">
+            <address className="mt-2.5 not-italic text-sm text-[#0D2A1F] leading-relaxed">
               Vattam Kalathil (H),
               <br />
               Perunthalloor.

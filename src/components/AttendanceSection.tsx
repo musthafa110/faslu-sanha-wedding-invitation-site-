@@ -251,7 +251,7 @@ export function AttendanceSection({ onFirstSubmitSuccess }: AttendanceSectionPro
         {isBootstrapping ? (
           <div className="bg-[#F6F2EA] rounded-[22px] shadow-[0_6px_28px_rgba(29,43,38,0.04)] px-7 py-12 text-center space-y-3">
             <div className="w-5 h-5 mx-auto border-2 border-[#6B0018]/25 border-t-[#6B0018] rounded-full animate-spin" />
-            <p className="text-xs text-[#5C6662]">Loading…</p>
+            <p className="text-xs text-[#183328]">Loading…</p>
           </div>
         ) : (
           <AnimatePresence mode="wait">
@@ -271,33 +271,33 @@ export function AttendanceSection({ onFirstSubmitSuccess }: AttendanceSectionPro
                   </div>
 
                   <div className="space-y-4">
-                    <h2 className="font-serif text-3xl sm:text-[2.1rem] font-medium text-[#0D3B2E] leading-tight">
+                    <h2 className="font-serif text-3xl sm:text-[2.1rem] font-medium text-[#072016] leading-tight">
                       Thank You
                     </h2>
 
-                    <p className="text-sm sm:text-[15px] text-[#24322D] leading-relaxed text-balance">
+                    <p className="text-sm sm:text-[15px] text-[#0D281D] leading-relaxed text-balance">
                       Your presence and prayers mean so much to us. Please keep our families and our new beginning in your duas. We are truly grateful to celebrate this blessed occasion with you.
                     </p>
 
                     <p
                       lang="ar"
                       dir="rtl"
-                      className="pt-1 font-arabic text-2xl sm:text-[1.7rem] font-bold text-[#166534] leading-relaxed"
+                      className="pt-1 font-arabic text-2xl sm:text-[1.7rem] font-bold text-[#0B3D22] leading-relaxed"
                     >
                       إِنْ شَاءَ اللَّهُ
                     </p>
 
-                    <div className="pt-1 space-y-1 text-sm text-[#2D3D37]">
+                    <div className="pt-1 space-y-1 text-sm text-[#0F2C21]">
                       <p>With Best Compliments &amp; Prayers,</p>
-                      <p className="font-semibold text-[#0D3B2E]">Family &amp; Loved Ones</p>
+                      <p className="font-semibold text-[#072016]">Family &amp; Loved Ones</p>
                     </div>
                   </div>
 
-                  <div className="pt-2 space-y-1 text-sm text-[#2D4A3E]">
-                    <p className="font-serif text-base text-[#1D2B26]">
+                  <div className="pt-2 space-y-1 text-sm text-[#0B2A1E]">
+                    <p className="font-serif text-base text-[#092318]">
                       {formatGuestDisplayName(existingRecord.guestName)}
                     </p>
-                    <p className="text-[11px] tracking-[0.18em] uppercase text-[#7A6332] tabular-nums">
+                    <p className="text-[11px] tracking-[0.18em] uppercase text-[#574118] tabular-nums">
                       {existingRecord.familyMemberCount}{' '}
                       {existingRecord.familyMemberCount === 1
                         ? 'Family Member Attending'
@@ -312,7 +312,7 @@ export function AttendanceSection({ onFirstSubmitSuccess }: AttendanceSectionPro
                       whileHover={{ scale: 1.02, y: -1 }}
                       whileTap={{ scale: 0.97 }}
                       transition={{ type: 'spring', stiffness: 420, damping: 28 }}
-                      className="relative px-7 py-3 rounded-full liquid-glass-base liquid-glass-ivory text-[#6B0018] text-xs tracking-[0.22em] uppercase font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6B0018] cursor-pointer whitespace-nowrap"
+                      className="relative px-7 py-3 rounded-full liquid-glass-base liquid-glass-ivory text-[#4D0011] text-xs tracking-[0.22em] uppercase font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6B0018] cursor-pointer whitespace-nowrap"
                     >
                       <span className="relative z-10">Edit Response</span>
                     </motion.button>
@@ -331,7 +331,7 @@ export function AttendanceSection({ onFirstSubmitSuccess }: AttendanceSectionPro
                 className="space-y-5"
               >
                 <div className="bg-[#F6F2EA] rounded-[22px] shadow-[0_6px_28px_rgba(29,43,38,0.04)] px-7 py-9 sm:px-9 sm:py-10 text-center">
-                  <p className="font-serif italic text-[1.35rem] sm:text-2xl text-[#333333] leading-snug text-balance">
+                  <p className="font-serif italic text-[1.35rem] sm:text-2xl text-[#0B271B] leading-snug text-balance">
                     How many family members will attend?
                   </p>
 
@@ -352,7 +352,7 @@ export function AttendanceSection({ onFirstSubmitSuccess }: AttendanceSectionPro
                           : undefined
                       }
                       transition={{ type: 'spring', stiffness: 450, damping: 26 }}
-                      className="relative w-12 h-12 rounded-full liquid-glass-base liquid-glass-ivory text-[#1D2B26] flex items-center justify-center disabled:opacity-35 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6B0018]/40 cursor-pointer"
+                      className="relative w-12 h-12 rounded-full liquid-glass-base liquid-glass-ivory text-[#092318] flex items-center justify-center disabled:opacity-35 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6B0018]/40 cursor-pointer"
                     >
                       <Minus className="relative z-10 w-4 h-4" strokeWidth={1.8} aria-hidden="true" />
                     </motion.button>
@@ -364,7 +364,7 @@ export function AttendanceSection({ onFirstSubmitSuccess }: AttendanceSectionPro
                       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                       aria-live="polite"
                       data-testid="family-member-count"
-                      className="font-serif text-5xl sm:text-[3.25rem] font-normal text-[#1D2B26] tabular-nums min-w-[3.25rem] text-center select-none"
+                      className="font-serif text-5xl sm:text-[3.25rem] font-normal text-[#092318] tabular-nums min-w-[3.25rem] text-center select-none"
                     >
                       {familyMemberCount}
                     </motion.span>
@@ -385,13 +385,13 @@ export function AttendanceSection({ onFirstSubmitSuccess }: AttendanceSectionPro
                           : undefined
                       }
                       transition={{ type: 'spring', stiffness: 450, damping: 26 }}
-                      className="relative w-12 h-12 rounded-full liquid-glass-base liquid-glass-ivory text-[#1D2B26] flex items-center justify-center disabled:opacity-35 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6B0018]/40 cursor-pointer"
+                      className="relative w-12 h-12 rounded-full liquid-glass-base liquid-glass-ivory text-[#092318] flex items-center justify-center disabled:opacity-35 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6B0018]/40 cursor-pointer"
                     >
                       <Plus className="relative z-10 w-4 h-4" strokeWidth={1.8} aria-hidden="true" />
                     </motion.button>
                   </div>
 
-                  <p className="mt-6 text-[10px] sm:text-[11px] tracking-[0.26em] uppercase text-[#6D6A63] font-medium">
+                  <p className="mt-6 text-[10px] sm:text-[11px] tracking-[0.26em] uppercase text-[#1D382D] font-medium">
                     INCLUDING YOURSELF
                   </p>
 
@@ -427,7 +427,7 @@ export function AttendanceSection({ onFirstSubmitSuccess }: AttendanceSectionPro
                     }}
                     placeholder="Your name (optional)"
                     aria-invalid={Boolean(errors.guestName)}
-                    className="w-full px-6 py-3.5 rounded-full bg-[#F6F2EA] text-[#1D2B26] placeholder:text-[#7A766E] text-sm text-center focus:outline-none focus:ring-2 focus:ring-[#6B0018]/30 transition-shadow"
+                    className="w-full px-6 py-3.5 rounded-full bg-[#F6F2EA] text-[#092318] placeholder:text-[#334F43] text-sm text-center focus:outline-none focus:ring-2 focus:ring-[#6B0018]/30 transition-shadow"
                   />
                   {errors.guestName && (
                     <p className="mt-1.5 text-center text-xs text-red-800">{errors.guestName}</p>
@@ -456,7 +456,7 @@ export function AttendanceSection({ onFirstSubmitSuccess }: AttendanceSectionPro
                       whileHover={!isSubmitting ? { scale: 1.01 } : undefined}
                       whileTap={!isSubmitting ? { scale: 0.98 } : undefined}
                       transition={{ type: 'spring', stiffness: 420, damping: 28 }}
-                      className="relative w-full py-2.5 rounded-full liquid-glass-base liquid-glass-ivory text-xs tracking-[0.2em] uppercase text-[#2D4A3E] cursor-pointer"
+                      className="relative w-full py-2.5 rounded-full liquid-glass-base liquid-glass-ivory text-xs tracking-[0.2em] uppercase text-[#0B2A1E] cursor-pointer"
                     >
                       <span className="relative z-10">Cancel</span>
                     </motion.button>

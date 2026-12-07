@@ -50,7 +50,7 @@ const CountdownDisplay = memo(function CountdownDisplay() {
         aria-live="polite"
         className="mt-9 sm:mt-11 px-6 py-7 relative overflow-hidden rounded-[18px] crystal-glass-tile max-w-lg w-full"
       >
-        <p className="relative z-10 font-serif text-2xl sm:text-3xl tracking-[0.14em] text-[#87662A]">
+        <p className="relative z-10 font-serif text-2xl sm:text-3xl tracking-[0.14em] text-[#5F4415]">
           {WEDDING_COMPLETE_MESSAGE}
         </p>
       </div>
@@ -76,10 +76,10 @@ const CountdownDisplay = memo(function CountdownDisplay() {
           data-testid={`countdown-${unit.key}`}
           className="relative overflow-hidden rounded-[18px] crystal-glass-tile py-6 sm:py-7 px-3 flex flex-col items-center justify-center"
         >
-          <span className="relative z-10 font-serif text-[2.6rem] sm:text-[3.25rem] font-normal leading-none text-[#87662A] tabular-nums tracking-[0.04em] select-none">
+          <span className="relative z-10 font-serif text-[2.6rem] sm:text-[3.25rem] font-normal leading-none text-[#5F4415] tabular-nums tracking-[0.04em] select-none">
             {unit.value}
           </span>
-          <span className="relative z-10 mt-2.5 text-[10px] sm:text-[11px] tracking-[0.26em] uppercase text-[#1D2B26] font-medium">
+          <span className="relative z-10 mt-2.5 text-[10px] sm:text-[11px] tracking-[0.26em] uppercase text-[#092318] font-medium">
             {unit.label}
           </span>
         </div>
@@ -106,10 +106,10 @@ export function VenueSection() {
         {/* Card Content */}
         <div className="relative z-10 px-5 py-11 sm:px-12 sm:py-14 md:py-16 text-center flex flex-col items-center">
           {/* 1. Save the Date Heading & Date */}
-          <h2 className="font-serif italic text-[2.25rem] sm:text-[2.75rem] font-normal text-[#87662A] leading-tight">
+          <h2 className="font-serif italic text-[2.25rem] sm:text-[2.75rem] font-normal text-[#5F4415] leading-tight">
             Save the Date
           </h2>
-          <p className="mt-2.5 text-[11px] sm:text-xs tracking-[0.28em] uppercase text-[#1D2B26] font-medium">
+          <p className="mt-2.5 text-[11px] sm:text-xs tracking-[0.28em] uppercase text-[#092318] font-medium">
             {WEDDING_DATE_DISPLAY}
           </p>
 
@@ -124,10 +124,10 @@ export function VenueSection() {
 
           {/* 3. Location & Venue (No invented time) */}
           <div className="space-y-1.5">
-            <h3 className="text-sm sm:text-base tracking-[0.26em] uppercase text-[#1D2B26] font-medium">
+            <h3 className="text-sm sm:text-base tracking-[0.26em] uppercase text-[#092318] font-medium">
               QATAR AUDITORIUM
             </h3>
-            <p className="text-[11px] sm:text-xs tracking-[0.24em] uppercase text-[#2D3B36]">
+            <p className="text-[11px] sm:text-xs tracking-[0.24em] uppercase text-[#0F2C21]">
               MALAPPURAM, KERALA
             </p>
           </div>
@@ -140,7 +140,7 @@ export function VenueSection() {
               whileHover={{ scale: 1.025, y: -1 }}
               whileTap={{ scale: 0.97 }}
               transition={{ type: 'spring', stiffness: 420, damping: 28 }}
-              className="relative inline-flex items-center justify-center px-9 py-3.5 rounded-full liquid-glass-base liquid-glass-ivory text-[#1D2B26] text-[11px] tracking-[0.26em] uppercase font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D3B2E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF8F2] whitespace-nowrap shrink-0 cursor-pointer"
+              className="relative inline-flex items-center justify-center px-9 py-3.5 rounded-full liquid-glass-base liquid-glass-ivory text-[#092318] text-[11px] tracking-[0.26em] uppercase font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D3B2E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF8F2] whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span className="relative z-10">VIEW LOCATION</span>
             </motion.a>
